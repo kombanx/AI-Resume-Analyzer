@@ -1,0 +1,47 @@
+:root {
+    --primary-color: #2563eb;
+    --secondary-color: #7c3aed;
+    --background: #f8fafc;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--background);
+}
+
+.hero-section {
+    background: linear-gradient(135deg, #eff6ff, #f5f3ff);
+}
+
+.gradient-card {
+    background: linear-gradient(135deg, #2563eb, #3b82f6);
+}
+
+.gradient-card2 {
+    background: linear-gradient(135deg, #7c3aed, #8b5cf6);
+}
+
+.gradient-card3 {
+    background: linear-gradient(135deg, #0f766e, #14b8a6);
+}
+
+.card {
+    transition: transform 0.2s ease-in-out;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    border: none;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #1d4ed8, #6d28d9);
+}
+
+.progress-custom {
+    height: 20px;
+}

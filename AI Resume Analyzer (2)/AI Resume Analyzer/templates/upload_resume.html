@@ -1,0 +1,88 @@
+
+{% extends 'base.html' %}
+
+{% block title %}
+Upload Resume - AI Resume Analyzer
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-xl-7">
+
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-body p-5">
+
+                    <h2 class="text-center fw-bold mb-4">
+                        Analyze Your Resume
+                    </h2>
+
+                    <form method="POST" enctype="multipart/form-data">
+
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                        <div class="mb-4">
+                            <label for="resume_file" class="form-label fw-semibold">
+                                Resume PDF
+                            </label>
+
+                            <input
+                                type="file"
+                                class="form-control"
+                                id="resume_file"
+                                name="resume_file"
+                                accept=".pdf"
+                                required>
+
+                            <div class="form-text">
+                                Upload your resume in PDF format.
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="job_title" class="form-label fw-semibold">
+                                Job Title
+                            </label>
+
+                            <input
+                                type="text"
+                                class="form-control"
+                                id="job_title"
+                                name="job_title"
+                                placeholder="Example: Python Full Stack Developer">
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="job_text" class="form-label fw-semibold">
+                                Job Description
+                            </label>
+
+                            <textarea
+                                id="job_text"
+                                name="job_text"
+                                class="form-control"
+                                rows="10"
+                                placeholder="Paste the complete job description here..."></textarea>
+
+                            <div class="form-text">
+                                The ATS engine compares your resume with the job description.
+                            </div>
+                        </div>
+
+                        <button
+                            type="submit"
+                            class="btn btn-primary btn-lg w-100">
+                            Analyze Resume
+                        </button>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

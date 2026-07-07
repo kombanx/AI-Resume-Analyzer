@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}History - AI Resume Analyzer{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <h2 class="fw-bold mb-4">Analysis History</h2>
+    <form method="get" class="row g-2 mb-4">
+        <div class="col-md-8">
+            <input type="text" class="form-control" name="search" placeholder="Search by job title" value="{{ search }}">
+        </div>
+        <div class="col-md-4">
+            <button class="btn btn-primary w-100" type="submit">Search</button>
+        </div>
+    </form>
+
+    <div class="card shadow-sm border-0 rounded-4 p-4">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Job Title</th>
+                        <th>ATS Score</th>
+                        <th>Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for analysis in analyses %}
+                    <tr>
+                        <td>{{ analysis.job_title }}</td>
+                        <td>{{ analysis.ats_score }}%</td>
+                        <td>{{ analysis.created_at.strftime('%Y-%m-%d') }}</td>
+                        <td>
+                            <a href="{{ url_for('resume.download_report', analysis_id=analysis.id) }}" class="btn btn-sm btn-outline-primary">View Report</a>
+                            <button class="btn btn-sm btn-outline-danger delete-analysis" data-id="{{ analysis.id }}">Delete</button>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="4" class="text-center text-muted">No history available.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

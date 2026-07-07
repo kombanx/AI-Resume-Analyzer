@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}Result - AI Resume Analyzer{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <div class="card shadow-sm border-0 rounded-4 p-4">
+                <h2 class="fw-bold">Analysis Result</h2>
+                <p class="text-muted">Resume: {{ resume_name }}</p>
+                <p class="text-muted">Job Title: {{ job_title }}</p>
+                <div class="progress mb-3 progress-custom">
+                    <div class="progress-bar bg-success" id="ats-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="ATS score progress">
+                        {{ ats_score }}%
+                    </div>
+                </div>
+                <h4 class="mt-4">ATS Score</h4>
+                <h1 class="display-5 fw-bold text-primary">{{ ats_score }}%</h1>
+                <p class="text-muted">This score reflects how well your resume aligns with the listed job requirements.</p>
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <div class="card shadow-sm border-0 rounded-4 p-4">
+                <h4>Matched Skills</h4>
+                <div class="d-flex flex-wrap gap-2">
+                    {% for skill in matched_skills %}
+                    <span class="badge bg-success-subtle text-success-emphasis">{{ skill }}</span>
+                    {% endfor %}
+                </div>
+                <h4 class="mt-4">Missing Skills</h4>
+                <div class="d-flex flex-wrap gap-2">
+                    {% for skill in missing_skills %}
+                    <span class="badge bg-warning-subtle text-warning-emphasis">{{ skill }}</span>
+                    {% endfor %}
+                </div>
+                <a href="{{ url_for('resume.download_report', analysis_id=analysis_id) }}" class="btn btn-primary mt-3">Download Report</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0 rounded-4 p-4 mt-4">
+        <h4>Suggestions</h4>
+        <div class="d-grid gap-2">
+            {% for suggestion in suggestions %}
+            <div class="border rounded p-2">{{ suggestion }}</div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}
